@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,48,24,24" Spacing="16">
+            <Label Text="Login / Register" Style="{StaticResource H1}" />
+            <Label Text="One sign-in for everyone: super admin, laundry owners, cashiers and attendants." Style="{StaticResource Muted}" />
+
+            <!-- Login (all users) -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Login" Style="{StaticResource H2}" />
+                    <Label Text="Email" Style="{StaticResource Muted}" />
+                    <Entry x:Name="EmailEntry" Style="{StaticResource Field}" Keyboard="Email" Placeholder="you@example.com" />
+                    <Label Text="Password" Style="{StaticResource Muted}" />
+                    <Entry x:Name="PasswordEntry" Style="{StaticResource Field}" IsPassword="True" Placeholder="Password" Completed="OnSignInClicked" />
+                    <Label x:Name="CodeCaption" Text="6-digit code from your authenticator app" Style="{StaticResource Muted}" IsVisible="False" />
+                    <Entry x:Name="CodeEntry" Style="{StaticResource Field}" Keyboard="Numeric" MaxLength="6" IsVisible="False" Completed="OnSignInClicked" />
+                    <Label x:Name="ErrorLabel" Style="{StaticResource Error}" IsVisible="False" />
+                    <Button x:Name="SignInButton" Text="Login" Style="{StaticResource PrimaryButton}" Clicked="OnSignInClicked" />
+                    <ActivityIndicator x:Name="Busy" IsVisible="False" IsRunning="False" Color="#18A999" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Register: choose super admin or tenant -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="New here?" Style="{StaticResource H2}" />
+                    <Button x:Name="RegisterButton" Text="Register" Style="{StaticResource SecondaryButton}" Clicked="OnRegisterClicked" />
+                    <VerticalStackLayout x:Name="RegisterChoices" Spacing="10" IsVisible="False">
+                        <Label Text="Choose how you want to register:" Style="{StaticResource Muted}" />
+                        <Button Text="Register as a Tenant (Laundry Business)" Style="{StaticResource PrimaryButton}" Clicked="OnRegisterTenantClicked" />
+                        <Button Text="Register as Super Admin (Platform Owner)" Style="{StaticResource GhostButton}" Clicked="OnRegisterSuperAdminClicked" />
+                        <Label Text="There is only one super admin. Laundry owners should register as a tenant, then add their cashiers and attendants inside the app." Style="{StaticResource Muted}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="ServerLabel" Style="{StaticResource Muted}" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnServerTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

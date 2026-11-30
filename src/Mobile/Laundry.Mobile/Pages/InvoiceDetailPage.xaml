@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.InvoiceDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Laundry.Mobile.Models"
+    Title="Invoice"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <ActivityIndicator x:Name="Busy" IsVisible="False" Color="#18A999" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label x:Name="InvoiceNumberLabel" Style="{StaticResource H1}" />
+                        <Border Grid.Column="1" BackgroundColor="#E4F6F4" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,4" VerticalOptions="Center">
+                            <Label x:Name="StatusBadge" FontAttributes="Bold" TextColor="#118578" />
+                        </Border>
+                    </Grid>
+                    <Label x:Name="CustomerLabel" Style="{StaticResource Body}" />
+                    <Label x:Name="MetaLabel" Style="{StaticResource Muted}" />
+                    <Label x:Name="NotesLabel" Style="{StaticResource Muted}" FontAttributes="Italic" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Items" Style="{StaticResource H2}" />
+            <Border Style="{StaticResource Card}" Padding="12,4">
+                <VerticalStackLayout x:Name="LinesList">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:InvoiceLineDto">
+                            <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Description}" FontSize="14" FontAttributes="Bold" TextColor="#173B57" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding QtyPrice}" FontSize="12" TextColor="#5C6F82" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding TotalDisplay}" FontAttributes="Bold" TextColor="#173B57" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="Subtotal" Style="{StaticResource Body}" /><Label Grid.Column="1" x:Name="SubtotalLabel" Style="{StaticResource Body}" /></Grid>
+                    <Grid x:Name="DiscountRow" ColumnDefinitions="*,Auto" IsVisible="False"><Label x:Name="DiscountCaption" Style="{StaticResource Body}" /><Label Grid.Column="1" x:Name="DiscountLabel" Style="{StaticResource Body}" TextColor="#C0392B" /></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><Label x:Name="VatCaption" Style="{StaticResource Body}" /><Label Grid.Column="1" x:Name="VatLabel" Style="{StaticResource Body}" /></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="Grand Total" Style="{StaticResource H2}" /><Label Grid.Column="1" x:Name="TotalLabel" Style="{StaticResource H2}" /></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="Amount Paid" Style="{StaticResource Body}" /><Label Grid.Column="1" x:Name="PaidLabel" Style="{StaticResource Body}" TextColor="#18A999" /></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><Label Text="Balance Due" Style="{StaticResource H2}" /><Label Grid.Column="1" x:Name="BalanceLabel" Style="{StaticResource H2}" TextColor="#D99A32" /></Grid>
+                    <Label x:Name="PaymentStatusLabel" FontAttributes="Bold" HorizontalOptions="End" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Collection point: balance must be paid before the clothes are released -->
+            <Button x:Name="CollectButton" Text="Collect &amp; Release to Customer" Style="{StaticResource PrimaryButton}" BackgroundColor="#173B57" Clicked="OnCollectClicked" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="PaymentButton" Text="Record Payment" Style="{StaticResource PrimaryButton}" Clicked="OnRecordPaymentClicked" />
+                <Button Grid.Column="1" x:Name="StatusButton" Text="Update Status" Style="{StaticResource SecondaryButton}" HeightRequest="48" Clicked="OnUpdateStatusClicked" />
+            </Grid>
+            <!-- Sends the saved invoice PDF straight into the customer's WhatsApp chat -->
+            <Button Text="Send Invoice on WhatsApp" BackgroundColor="#25D366" TextColor="White" FontAttributes="Bold"
+                    CornerRadius="14" HeightRequest="48" Clicked="OnWhatsAppClicked" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Share PDF (other apps)" Style="{StaticResource GhostButton}" Clicked="OnSharePdfClicked" />
+                <Button Grid.Column="1" Text="Receipt Text / Print" Style="{StaticResource GhostButton}" Clicked="OnShareReceiptClicked" />
+            </Grid>
+
+            <Label Text="Payment History" Style="{StaticResource H2}" />
+            <Label x:Name="NoPaymentsLabel" Text="No payments yet." Style="{StaticResource Muted}" />
+            <VerticalStackLayout x:Name="PaymentsList" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:InvoicePaymentDto">
+                        <Border Style="{StaticResource Card}" Padding="12">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="Order Tracking" Style="{StaticResource H2}" />
+            <VerticalStackLayout x:Name="HistoryList" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:StatusChangeDto">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Ellipse Fill="#18A999" WidthRequest="10" HeightRequest="10" VerticalOptions="Start" Margin="0,5,0,0" />
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="{Binding Title}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

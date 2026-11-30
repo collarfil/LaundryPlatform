@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.MorePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="More"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="BusinessLabel" Style="{StaticResource H1}" />
+                    <Label x:Name="UserLabel" Style="{StaticResource Body}" />
+                    <Label x:Name="SubscriptionLabel" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout x:Name="AdminPanel" Spacing="10">
+                <Label Text="Manage business" Style="{StaticResource H2}" />
+                <Button Text="Business Profile, VAT &amp; Invoice Settings" Style="{StaticResource GhostButton}" Clicked="OnSettingsClicked" />
+                <Button Text="Price List (Items &amp; Services)" Style="{StaticResource GhostButton}" Clicked="OnPriceListClicked" />
+                <Button Text="Users &amp; Staff (Cashiers, Attendants)" Style="{StaticResource GhostButton}" Clicked="OnStaffClicked" />
+                <Button Text="Accounting (Income &amp; Expenses)" Style="{StaticResource GhostButton}" Clicked="OnExpensesClicked" />
+                <Button Text="Subscription &amp; Renewal" Style="{StaticResource GhostButton}" Clicked="OnSubscriptionClicked" />
+                <Button Text="Security Log" Style="{StaticResource GhostButton}" Clicked="OnSecurityLogClicked" />
+            </VerticalStackLayout>
+
+            <Button Text="Change My Password" Style="{StaticResource GhostButton}" Clicked="OnChangePasswordClicked" />
+            <Button Text="Sign Out" Style="{StaticResource DangerButton}" Clicked="OnSignOutClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

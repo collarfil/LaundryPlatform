@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Clean Wash: water droplet with bubbles (foreground; kept inside the central safe zone) -->
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path d="M228 104 C228 104 136 214 136 282 C136 333 177 372 228 372 C279 372 320 333 320 282 C320 214 228 104 228 104 Z" fill="#FFFFFF"/>
+    <path d="M184 282 C184 309 203 330 230 334" fill="none" stroke="#18A999" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="322" cy="150" r="22" fill="#18A999"/>
+    <circle cx="350" cy="202" r="12" fill="#18A999"/>
+    <circle cx="300" cy="104" r="10" fill="#FFFFFF"/>
+</svg>

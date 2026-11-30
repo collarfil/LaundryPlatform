@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.BusinessSettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Business Settings"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Business profile" Style="{StaticResource H2}" />
+                    <Label Text="Business name" Style="{StaticResource Muted}" />
+                    <Entry x:Name="NameEntry" Style="{StaticResource Field}" />
+                    <Label Text="Owner name" Style="{StaticResource Muted}" />
+                    <Entry x:Name="OwnerEntry" Style="{StaticResource Field}" />
+                    <Label Text="Phone number" Style="{StaticResource Muted}" />
+                    <Entry x:Name="PhoneEntry" Style="{StaticResource Field}" Keyboard="Telephone" />
+                    <Label Text="Address (printed on invoices)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="AddressEntry" Style="{StaticResource Field}" />
+                    <Label Text="Branch name" Style="{StaticResource Muted}" />
+                    <Entry x:Name="BranchEntry" Style="{StaticResource Field}" Placeholder="e.g. Ikeja Branch" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Tax &amp; invoices" Style="{StaticResource H2}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Charge VAT on invoices" Style="{StaticResource Body}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" x:Name="VatSwitch" OnColor="#18A999" />
+                    </Grid>
+                    <Label Text="VAT rate (%)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="VatRateEntry" Style="{StaticResource Field}" Keyboard="Numeric" />
+                    <Label Text="Invoice number prefix (e.g. INV → INV-000001)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="PrefixEntry" Style="{StaticResource Field}" MaxLength="10" />
+                    <Label Text="Maximum discount an attendant can give (%)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="MaxDiscountEntry" Style="{StaticResource Field}" Keyboard="Numeric" />
+                    <Label Text="Changes apply to new invoices only. Existing invoices keep the VAT they were issued with." Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="MessageLabel" Style="{StaticResource Body}" IsVisible="False" />
+            <Button x:Name="SaveButton" Text="Save Settings" Style="{StaticResource PrimaryButton}" Clicked="OnSaveClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

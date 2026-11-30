@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Laundry.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Laundry.Mobile.Pages"
+    xmlns:admin="clr-namespace:Laundry.Mobile.Pages.Admin"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#173B57"
+    Shell.ForegroundColor="#FFFFFF"
+    Shell.TitleColor="#FFFFFF"
+    Shell.TabBarBackgroundColor="#FFFFFF"
+    Shell.TabBarForegroundColor="#18A999"
+    Shell.TabBarTitleColor="#18A999"
+    Shell.TabBarUnselectedColor="#8A9BAE">
+
+    <!-- Decides where to go on launch (restores a saved sign-in). -->
+    <ShellContent Route="Startup" ContentTemplate="{DataTemplate pages:StartupPage}" Shell.NavBarIsVisible="False" />
+    <ShellContent Route="Onboarding" ContentTemplate="{DataTemplate pages:OnboardingPage}" Shell.NavBarIsVisible="False" />
+    <ShellContent Route="Login" ContentTemplate="{DataTemplate pages:LoginPage}" Shell.NavBarIsVisible="False" />
+    <ShellContent Route="Subscription" Title="Subscription" ContentTemplate="{DataTemplate pages:SubscriptionPaymentPage}" />
+    <!-- Super admin (platform owner) area: shown after the shared login when the account is the super admin. -->
+    <TabBar Route="Admin">
+        <Tab Title="Dashboard" Route="AdminDashboard">
+            <ShellContent Title="Platform Dashboard" ContentTemplate="{DataTemplate admin:AdminDashboardPage}" />
+        </Tab>
+        <Tab Title="Businesses" Route="AdminBusinesses">
+            <ShellContent Title="Businesses" ContentTemplate="{DataTemplate admin:AdminBusinessesPage}" />
+        </Tab>
+        <Tab Title="Pricing" Route="AdminPricing">
+            <ShellContent Title="Pricing &amp; Promotions" ContentTemplate="{DataTemplate admin:AdminPricingPage}" />
+        </Tab>
+        <Tab Title="Settings" Route="AdminSettings">
+            <ShellContent Title="Settings" ContentTemplate="{DataTemplate admin:AdminSettingsPage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Laundry business workspace (admins and attendants). -->
+    <TabBar Route="Main">
+        <Tab Title="New Invoice" Route="NewInvoice">
+            <ShellContent Title="New Invoice" ContentTemplate="{DataTemplate pages:NewInvoicePage}" />
+        </Tab>
+        <Tab Title="Orders" Route="Orders">
+            <ShellContent Title="Orders &amp; Tracking" ContentTemplate="{DataTemplate pages:OrdersPage}" />
+        </Tab>
+        <Tab x:Name="ReportsTab" Title="Reports" Route="Reports">
+            <ShellContent Title="Dashboard &amp; Reports" ContentTemplate="{DataTemplate pages:ReportsPage}" />
+        </Tab>
+        <Tab Title="More" Route="More">
+            <ShellContent Title="More" ContentTemplate="{DataTemplate pages:MorePage}" />
+        </Tab>
+    </TabBar>
+</Shell>

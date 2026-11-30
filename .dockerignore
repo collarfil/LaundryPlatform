@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/backups/
+src/Mobile/
+tests/
+.git/
+.vscode/
+*.keystore
+*.jks
+**/appsettings.Development.json

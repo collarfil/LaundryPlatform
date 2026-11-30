@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.SubscriptionPaymentPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Annual Subscription"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label x:Name="BusinessNameLabel" Style="{StaticResource H1}" />
+            <Label x:Name="StatusLabel" Style="{StaticResource Body}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Plan" Style="{StaticResource Muted}" />
+                    <Label x:Name="PlanNameLabel" Style="{StaticResource H2}" />
+                    <Label x:Name="PlanPriceLabel" FontSize="24" FontAttributes="Bold" TextColor="#18A999" />
+                    <Label Text="Full access for 12 months: customers, invoices, payments, order tracking and reports." Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout x:Name="OwnerPanel" Spacing="12">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Promo code (optional)" Style="{StaticResource Muted}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Entry x:Name="PromoEntry" Placeholder="e.g. LAUNCH30" Style="{StaticResource Field}" />
+                            <Button Grid.Column="1" Text="Apply" Style="{StaticResource GhostButton}" Clicked="OnApplyPromoClicked" />
+                        </Grid>
+                        <Label x:Name="PromoResultLabel" Style="{StaticResource Muted}" IsVisible="False" />
+                        <Label Text="Pay with" Style="{StaticResource Muted}" />
+                        <Picker x:Name="ProviderPicker" TextColor="#173B57" />
+                        <Button x:Name="PayButton" Text="Pay Now" Style="{StaticResource PrimaryButton}" Clicked="OnPayClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="VerifyCard" Style="{StaticResource Card}" IsVisible="False">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Finished paying?" Style="{StaticResource H2}" />
+                        <Label x:Name="ReferenceLabel" Style="{StaticResource Muted}" />
+                        <Label Text="We confirm the payment directly with the payment provider before activating your subscription." Style="{StaticResource Muted}" />
+                        <Button x:Name="VerifyButton" Text="I've Paid – Confirm Payment" Style="{StaticResource SecondaryButton}" Clicked="OnVerifyClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label x:Name="MessageLabel" Style="{StaticResource Body}" IsVisible="False" />
+            <ActivityIndicator x:Name="Busy" IsVisible="False" Color="#18A999" />
+
+            <Button x:Name="ContinueButton" Text="Continue to Workspace" Style="{StaticResource PrimaryButton}" IsVisible="False" Clicked="OnContinueClicked" />
+            <Button Text="Refresh Status" Style="{StaticResource GhostButton}" Clicked="OnRefreshClicked" />
+            <Button Text="Sign Out" Style="{StaticResource DangerButton}" Clicked="OnSignOutClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

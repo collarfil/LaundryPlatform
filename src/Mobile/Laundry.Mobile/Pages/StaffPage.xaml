@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.StaffPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Laundry.Mobile.Models"
+    Title="Staff &amp; Attendants"
+    BackgroundColor="#F4F7FA">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+        <Button Text="+ Add Staff Member" Style="{StaticResource PrimaryButton}" Clicked="OnAddClicked" />
+        <Label Grid.Row="1" Text="Tap a staff member to change role, deactivate or reset their password." Style="{StaticResource Muted}" />
+        <CollectionView Grid.Row="2" x:Name="StaffView" SelectionMode="Single" SelectionChanged="OnStaffSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:UserDto">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8" Padding="12">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding FullName}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                            <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

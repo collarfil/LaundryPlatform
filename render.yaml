@@ -1,0 +1,29 @@
+# Render Blueprint: free web service for the Clean Wash API.
+# Render dashboard > New > Blueprint > pick this repo. Fill in the "sync: false" secrets when asked.
+services:
+  - type: web
+    name: cleanwash-api
+    runtime: docker
+    plan: free
+    region: frankfurt          # closest Render region to Nigeria
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__LaundryDb        # Neon connection string (postgres://...)
+        sync: false
+      - key: Jwt__SigningKey                     # long random secret, 48+ characters
+        generateValue: true
+      - key: SuperAdmin__SetupKey                # one-time key to register yourself as platform owner (copy it from Render)
+        generateValue: true
+      - key: PaymentGateways__PaystackSecretKey
+        sync: false
+      - key: PaymentGateways__FlutterwaveSecretKey
+        sync: false
+      - key: PaymentGateways__FlutterwaveWebhookHash
+        sync: false
+      - key: Subscriptions__PaymentCallbackUrl   # https://<your-service>.onrender.com/payment-complete
+        sync: false
+      - key: Backups__Enabled                    # free disk is wiped on redeploy; rely on Neon restore
+        value: "false"

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.ReportsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Laundry.Mobile.Models"
+    Title="Dashboard &amp; Reports"
+    BackgroundColor="#F4F7FA">
+    <RefreshView x:Name="Refresher" Refreshing="OnRefreshing">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="12">
+                <Label x:Name="RenewalBanner" IsVisible="False" BackgroundColor="#FDF4E3" TextColor="#8A5A00" Padding="12" FontSize="13" />
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Today's sales" Style="{StaticResource Muted}" /><Label x:Name="TodaySales" Style="{StaticResource H2}" /><Label x:Name="TodayInvoices" Style="{StaticResource Muted}" /></VerticalStackLayout></Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Collected today" Style="{StaticResource Muted}" /><Label x:Name="TodayCollected" Style="{StaticResource H2}" TextColor="#18A999" /></VerticalStackLayout></Border>
+                    <Border Grid.Row="1" Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Sales this month" Style="{StaticResource Muted}" /><Label x:Name="MonthSales" Style="{StaticResource H2}" /><Label x:Name="MonthCollected" Style="{StaticResource Muted}" /></VerticalStackLayout></Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Net profit this month" Style="{StaticResource Muted}" /><Label x:Name="MonthProfit" Style="{StaticResource H2}" /><Label x:Name="MonthExpenses" Style="{StaticResource Muted}" /></VerticalStackLayout></Border>
+                    <Border Grid.Row="2" Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Customers owe" Style="{StaticResource Muted}" /><Label x:Name="Outstanding" Style="{StaticResource H2}" TextColor="#D99A32" /><Label x:Name="Debtors" Style="{StaticResource Muted}" /></VerticalStackLayout></Border>
+                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Card}"><VerticalStackLayout><Label Text="Orders in the shop" Style="{StaticResource Muted}" /><Label x:Name="OpenOrders" Style="{StaticResource H2}" /><Label x:Name="ReadyOrders" Style="{StaticResource Muted}" /></VerticalStackLayout></Border>
+                </Grid>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Last 7 days (sales)" Style="{StaticResource H2}" />
+                        <VerticalStackLayout x:Name="TrendList" Spacing="4" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Top items this month" Style="{StaticResource H2}" />
+                        <Label x:Name="NoTopItems" Text="No sales yet this month." Style="{StaticResource Muted}" />
+                        <VerticalStackLayout x:Name="TopItemsList">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:TopItem">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                                        <Label Text="{Binding Name}" Style="{StaticResource Body}" LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1" Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Accounting (Income &amp; Expenses)" Style="{StaticResource GhostButton}" Clicked="OnExpensesClicked" />
+
+                <Label Text="Reports" Style="{StaticResource H2}" />
+                <VerticalStackLayout x:Name="ReportsList" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:ReportInfoDto">
+                            <Border Style="{StaticResource Card}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnReportTapped" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Heading}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}" Style="{StaticResource Muted}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

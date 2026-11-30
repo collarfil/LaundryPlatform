@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Base & Template Compatibility Keys -->
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="OffBlack">#0F1A24</Color>
+    <Color x:Key="SecondaryDarkText">#CBD8E3</Color>
+    <Color x:Key="Magenta">#18A999</Color>
+
+    <Color x:Key="Gray100">#F4F7FA</Color>
+    <Color x:Key="Gray200">#E1E8F0</Color>
+    <Color x:Key="Gray300">#CBD5E1</Color>
+    <Color x:Key="Gray400">#94A3B8</Color>
+    <Color x:Key="Gray500">#64748B</Color>
+    <Color x:Key="Gray600">#475569</Color>
+    <Color x:Key="Gray900">#173B57</Color>
+    <Color x:Key="Gray950">#0F283C</Color>
+
+    <!-- Core Brand & Accent Palette -->
+    <Color x:Key="BrandNavy">#173B57</Color>
+    <Color x:Key="BrandNavyDark">#0F283C</Color>
+    <Color x:Key="BrandNavyLight">#2A5577</Color>
+
+    <Color x:Key="BrandTeal">#18A999</Color>
+    <Color x:Key="BrandTealDark">#118578</Color>
+    <Color x:Key="BrandTealSoft">#E4F6F4</Color>
+
+    <Color x:Key="AccentAmber">#D99A32</Color>
+    <Color x:Key="AccentAmberSoft">#FDF4E3</Color>
+
+    <!-- Surfaces & Neutrals -->
+    <Color x:Key="SurfaceNeutral">#F4F7FA</Color>
+    <Color x:Key="SurfaceCard">#FFFFFF</Color>
+    <Color x:Key="SurfaceBorder">#E1E8F0</Color>
+
+    <Color x:Key="TextPrimary">#173B57</Color>
+    <Color x:Key="TextSecondary">#5C6F82</Color>
+    <Color x:Key="TextMuted">#8A9BAE</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="BrandNavyBrush" Color="{StaticResource BrandNavy}" />
+    <SolidColorBrush x:Key="BrandTealBrush" Color="{StaticResource BrandTeal}" />
+    <SolidColorBrush x:Key="AccentAmberBrush" Color="{StaticResource AccentAmber}" />
+    <SolidColorBrush x:Key="SurfaceNeutralBrush" Color="{StaticResource SurfaceNeutral}" />
+    <SolidColorBrush x:Key="SurfaceCardBrush" Color="{StaticResource SurfaceCard}" />
+
+
+    <!-- Missing Styles.xaml Keys Mapped to Brand Palette -->
+    <Color x:Key="MidnightBlue">#173B57</Color>
+    <Color x:Key="Primary">#18A999</Color>
+    <Color x:Key="PrimaryDark">#118578</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#D99A32</Color>
+
+</ResourceDictionary>

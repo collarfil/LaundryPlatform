@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.OnboardingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FFFFFF"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <!-- Upper Image Area (Unobstructed) -->
+        <Image
+            Grid.Row="0"
+            Source="washcare.jpg"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+        <!-- Lower White Section Matching Reference -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            BackgroundColor="#FFFFFF"
+            Spacing="12"
+            Padding="24,24,24,32">
+            <Label
+                Text="Welcome to Clean Wash"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#173B57"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Manage customer records, garment service entries, and invoices or receipts in one place."
+                FontSize="14"
+                TextColor="#5C6F82"
+                HorizontalTextAlignment="Center"
+                LineBreakMode="WordWrap" />
+
+            <Button
+                Text="Get Started: Login / Register"
+                BackgroundColor="#18A999"
+                TextColor="#FFFFFF"
+                FontSize="16"
+                FontAttributes="Bold"
+                CornerRadius="26"
+                HeightRequest="52"
+                Margin="0,8,0,0"
+                Clicked="OnGetStartedClicked" />
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.ReportViewerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Laundry.Mobile.Models"
+    Title="Report"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label x:Name="DescriptionLabel" Style="{StaticResource Muted}" />
+
+            <!-- Period controls: shown according to the report type -->
+            <Border x:Name="PeriodCard" Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <FlexLayout x:Name="PresetsPanel" Wrap="Wrap" JustifyContent="Start">
+                        <Button Text="Today" Style="{StaticResource GhostButton}" HeightRequest="34" Padding="10,0" FontSize="12" Clicked="OnPresetClicked" />
+                        <Button Text="This Week" Style="{StaticResource GhostButton}" HeightRequest="34" Padding="10,0" FontSize="12" Clicked="OnPresetClicked" />
+                        <Button Text="This Month" Style="{StaticResource GhostButton}" HeightRequest="34" Padding="10,0" FontSize="12" Clicked="OnPresetClicked" />
+                        <Button Text="Last Month" Style="{StaticResource GhostButton}" HeightRequest="34" Padding="10,0" FontSize="12" Clicked="OnPresetClicked" />
+                        <Button Text="This Year" Style="{StaticResource GhostButton}" HeightRequest="34" Padding="10,0" FontSize="12" Clicked="OnPresetClicked" />
+                    </FlexLayout>
+                    <Grid x:Name="DatesPanel" ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout>
+                            <Label x:Name="FromCaption" Text="From" Style="{StaticResource Muted}" />
+                            <DatePicker x:Name="FromPicker" Format="dd/MM/yyyy" TextColor="#173B57" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout x:Name="ToPanel" Grid.Column="1">
+                            <Label Text="To" Style="{StaticResource Muted}" />
+                            <DatePicker x:Name="ToPicker" Format="dd/MM/yyyy" TextColor="#173B57" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Picker x:Name="YearPicker" Title="Year" TextColor="#173B57" IsVisible="False" />
+                    <VerticalStackLayout x:Name="CustomerPanel" IsVisible="False" Spacing="4">
+                        <Entry x:Name="CustomerSearch" Placeholder="Search customer by name or phone" Style="{StaticResource Field}" TextChanged="OnCustomerSearchChanged" />
+                        <VerticalStackLayout x:Name="CustomerResults">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:CustomerDto">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="4,8">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnCustomerPicked" CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+                                        <Label Text="{Binding FullName}" Style="{StaticResource Body}" />
+                                        <Label Grid.Column="1" Text="{Binding PhoneNumber}" Style="{StaticResource Muted}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label x:Name="SelectedCustomerLabel" Style="{StaticResource Body}" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <Button x:Name="RunButton" Text="Run Report" Style="{StaticResource SecondaryButton}" Clicked="OnRunClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator x:Name="Busy" IsVisible="False" Color="#18A999" />
+
+            <VerticalStackLayout x:Name="ResultPanel" IsVisible="False" Spacing="12">
+                <Label x:Name="PeriodLabel" Style="{StaticResource H2}" />
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout x:Name="SummaryList" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ReportSummaryItem">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Label Text="{Binding Label}" Style="{StaticResource Body}" />
+                                    <Label Grid.Column="1" Text="{Binding Value}" Style="{StaticResource Body}" FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Text="Share PDF" Style="{StaticResource GhostButton}" Clicked="OnSharePdfClicked" />
+                    <Button Grid.Column="1" Text="Share CSV (Excel)" Style="{StaticResource GhostButton}" Clicked="OnShareCsvClicked" />
+                </Grid>
+                <Label x:Name="RowsCaption" Style="{StaticResource Muted}" />
+                <ScrollView Orientation="Horizontal">
+                    <Grid x:Name="TableGrid" BackgroundColor="White" Padding="4" />
+                </ScrollView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

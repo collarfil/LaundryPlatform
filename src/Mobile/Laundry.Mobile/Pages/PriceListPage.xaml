@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.PriceListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Laundry.Mobile.Models"
+    xmlns:local="clr-namespace:Laundry.Mobile.Pages"
+    Title="Price List"
+    BackgroundColor="#F4F7FA">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="12">
+                <Label Text="Only the business admin can change items and prices. New invoices always use the latest prices; old invoices keep the price they were issued at." Style="{StaticResource Muted}" />
+
+                <!-- Services -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Service types" Style="{StaticResource H2}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="+ Service" Style="{StaticResource GhostButton}" HeightRequest="36" Padding="12,0" Clicked="OnAddServiceClicked" />
+                        </Grid>
+                        <Label x:Name="NoServicesLabel" Text="Add your services first, e.g. Wash &amp; Iron, Wash, Starch &amp; Iron, Dry Clean, Iron Only." Style="{StaticResource Muted}" />
+                        <VerticalStackLayout x:Name="ServicesList">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:NamedItemDto">
+                                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="{Binding .}" />
+                                        </Grid.GestureRecognizers>
+                                        <Label Text="{Binding Name}" Style="{StaticResource Body}" />
+                                        <Label Grid.Column="1" Text="{Binding ActiveLabel}" Style="{StaticResource Muted}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Items & prices -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Items &amp; prices" Style="{StaticResource H2}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="+ Item" Style="{StaticResource GhostButton}" HeightRequest="36" Padding="12,0" Clicked="OnAddGarmentClicked" />
+                </Grid>
+                <SearchBar x:Name="FilterBar" Placeholder="Find an item, e.g. shirt" TextChanged="OnFilterChanged" BackgroundColor="White" TextColor="#173B57" />
+                <Label x:Name="NoItemsLabel" Text="No items yet. Tap '+ Item' to add the garments you accept (Shirt, Trouser, Agbada, Duvet…)." Style="{StaticResource Muted}" />
+
+                <VerticalStackLayout x:Name="GroupsList" Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="local:GarmentGroup">
+                            <Border Style="{StaticResource Card}" Padding="12" Opacity="{Binding Opacity}">
+                                <VerticalStackLayout Spacing="2">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Title}" Style="{StaticResource Body}" FontAttributes="Bold" VerticalOptions="Center" />
+                                        <Button Grid.Column="1" Text="⋯" FontSize="18" Padding="0" WidthRequest="40" HeightRequest="34" CornerRadius="17"
+                                                BackgroundColor="#E4F6F4" TextColor="#118578" CommandParameter="{Binding .}" Clicked="OnGarmentMenuClicked" />
+                                    </Grid>
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Rows}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="local:PriceRow">
+                                                <Grid ColumnDefinitions="*,120" ColumnSpacing="8">
+                                                    <Label Text="{Binding ServiceName}" Style="{StaticResource Muted}" FontSize="13" VerticalOptions="Center" />
+                                                    <Entry Grid.Column="1" Text="{Binding PriceText, Mode=TwoWay}" Placeholder="Not offered" Keyboard="Numeric"
+                                                           HorizontalTextAlignment="End" Style="{StaticResource Field}" FontSize="14" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" BackgroundColor="White" Stroke="#E1E8F0" Padding="16,10" StrokeShape="Rectangle">
+            <Button x:Name="SaveButton" Text="Save Prices" Style="{StaticResource PrimaryButton}" Clicked="OnSaveClicked" />
+        </Border>
+    </Grid>
+</ContentPage>

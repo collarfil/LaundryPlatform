@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# Local secrets - never commit these
+**/appsettings.Development.json
+.env
+*.env
+
+# Android signing keys - keep safe, never commit
+*.keystore
+*.jks
+
+# Database backups
+**/backups/
+
+# OS
+.DS_Store
+artifacts/

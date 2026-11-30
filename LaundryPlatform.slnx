@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/Laundry.Api/Laundry.Api.csproj" />
+    <Project Path="src/Backend/Laundry.Application/Laundry.Application.csproj" />
+    <Project Path="src/Backend/Laundry.Domain/Laundry.Domain.csproj" />
+    <Project Path="src/Backend/Laundry.Infrastructure/Laundry.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Mobile/">
+    <Project Path="src/Mobile/Laundry.Mobile/Laundry.Mobile.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Laundry.Application.UnitTests/Laundry.Application.UnitTests.csproj" />
+    <Project Path="tests/Laundry.Domain.UnitTests/Laundry.Domain.UnitTests.csproj" />
+    <Project Path="tests/Laundry.Mobile.UnitTests/Laundry.Mobile.UnitTests.csproj" />
+  </Folder>
+</Solution>

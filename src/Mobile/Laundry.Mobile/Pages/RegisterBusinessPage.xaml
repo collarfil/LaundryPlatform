@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Laundry.Mobile.Pages.RegisterBusinessPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Register Business"
+    BackgroundColor="#F4F7FA">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Register your laundry" Style="{StaticResource H1}" />
+            <Label Text="Your business is created with a pending subscription. You get full access as soon as your annual payment is confirmed." Style="{StaticResource Muted}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Business name" Style="{StaticResource Muted}" />
+                    <Entry x:Name="BusinessNameEntry" Style="{StaticResource Field}" Placeholder="e.g. Sparkle Dry Cleaners" />
+                    <Label Text="Owner full name" Style="{StaticResource Muted}" />
+                    <Entry x:Name="OwnerNameEntry" Style="{StaticResource Field}" Placeholder="e.g. Adaeze Okafor" />
+                    <Label Text="Phone number" Style="{StaticResource Muted}" />
+                    <Entry x:Name="PhoneEntry" Style="{StaticResource Field}" Keyboard="Telephone" Placeholder="0803 000 0000" />
+                    <Label Text="Email (used to sign in)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="EmailEntry" Style="{StaticResource Field}" Keyboard="Email" Placeholder="owner@business.com" />
+                    <Label Text="Password (min. 8 characters)" Style="{StaticResource Muted}" />
+                    <Entry x:Name="PasswordEntry" Style="{StaticResource Field}" IsPassword="True" />
+                    <Label Text="Confirm password" Style="{StaticResource Muted}" />
+                    <Entry x:Name="ConfirmEntry" Style="{StaticResource Field}" IsPassword="True" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="ErrorLabel" Style="{StaticResource Error}" IsVisible="False" />
+            <Button x:Name="RegisterButton" Text="Create Business Account" Style="{StaticResource PrimaryButton}" Clicked="OnRegisterClicked" />
+            <ActivityIndicator x:Name="Busy" IsVisible="False" Color="#18A999" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
