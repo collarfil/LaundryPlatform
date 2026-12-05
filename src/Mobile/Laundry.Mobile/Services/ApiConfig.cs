@@ -19,9 +19,16 @@ public sealed class ApiConfig
         ? "http://10.0.2.2:5285"
         : "http://localhost:5285");
 
+#if DEBUG
+    public static bool CanChangeServer => true;
+#else
+    /// <summary>Release builds with a built-in server address never let anyone redirect the app elsewhere.</summary>
+    public static bool CanChangeServer => BuiltInUrl is null;
+#endif
+
     public string BaseUrl
     {
-        get => Preferences.Default.Get(Key, DefaultUrl);
+        get => CanChangeServer ? Preferences.Default.Get(Key, DefaultUrl) : DefaultUrl;
         set => Preferences.Default.Set(Key, string.IsNullOrWhiteSpace(value) ? DefaultUrl : value.Trim().TrimEnd('/'));
     }
 }

@@ -34,11 +34,15 @@ public sealed class AdminSettingsPage : ContentPage
         _twoStepButton.Clicked += async (_, _) => await ToggleTwoStepAsync();
         var auditButton = AdminUi.Ghost("View Security Log");
         auditButton.Clicked += async (_, _) => await Shell.Current.GoToAsync($"{nameof(AuditLogPage)}?scope=platform");
+        var appLock = AdminUi.Ghost("App Lock (PIN) on this phone");
+        appLock.Clicked += async (_, _) => await AppLockService.ManageAsync(this, _session);
+        var everywhere = AdminUi.Ghost("Sign Out of All Devices (lost phone)");
+        everywhere.Clicked += async (_, _) => await SecurityActions.SignOutEverywhereAsync(this, _api, _navigator);
         var signOut = AdminUi.Danger("Sign Out");
         signOut.Clicked += async (_, _) => await _navigator.SignOutAsync();
 
         var (root, body) = AdminUi.Scaffold(LoadAsync);
-        body.Add(AdminUi.Card(new VerticalStackLayout { Spacing = 6, Children = { AdminUi.H2("Platform owner account"), _account, changePassword } }));
+        body.Add(AdminUi.Card(new VerticalStackLayout { Spacing = 6, Children = { AdminUi.H2("Platform owner account"), _account, changePassword, appLock, everywhere } }));
         body.Add(AdminUi.Card(new VerticalStackLayout
         {
             Spacing = 6,

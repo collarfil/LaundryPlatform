@@ -76,6 +76,9 @@ public sealed record UpsertPriceRequest(Guid GarmentItemId, Guid ServiceTypeId, 
 
 // ---------- Customers ----------
 public sealed record CustomerDto(Guid Id, string FullName, string PhoneNumber, string? Email, string? Address, string? Notes, DateTimeOffset CreatedAtUtc);
+
+/// <summary>A customer who still owes money on uncancelled invoices.</summary>
+public sealed record DebtorDto(Guid CustomerId, string FullName, string PhoneNumber, decimal Outstanding, int InvoicesOwing, DateTimeOffset OldestInvoiceAtUtc);
 public sealed record UpsertCustomerRequest(string FullName, string PhoneNumber, string? Email = null, string? Address = null, string? Notes = null);
 
 // ---------- Invoices ----------
@@ -102,7 +105,7 @@ public sealed record StatusChangeDto(OrderStatus? FromStatus, OrderStatus ToStat
 public sealed record InvoiceSummaryDto(
     Guid Id, string InvoiceNumber, Guid CustomerId, string CustomerName, string CustomerPhone, DateTimeOffset CreatedAtUtc,
     decimal GrandTotal, decimal AmountPaid, decimal BalanceDue, PaymentStatus PaymentStatus, OrderStatus Status, int ItemCount,
-    decimal DiscountAmount);
+    decimal DiscountAmount, DateTimeOffset? ExpectedReadyAtUtc = null);
 
 public sealed record InvoiceDto(
     Guid Id, string InvoiceNumber, Guid CustomerId, string CustomerName, string CustomerPhone,
@@ -153,7 +156,7 @@ public static class Mappers
 
     public static InvoiceSummaryDto ToSummaryDto(this Invoice i) =>
         new(i.Id, i.InvoiceNumber, i.CustomerId, i.CustomerName, i.CustomerPhone, i.CreatedAtUtc,
-            i.GrandTotal, i.AmountPaid, i.BalanceDue, i.PaymentStatus, i.Status, i.Lines.Count, i.DiscountAmount);
+            i.GrandTotal, i.AmountPaid, i.BalanceDue, i.PaymentStatus, i.Status, i.Lines.Count, i.DiscountAmount, i.ExpectedReadyAtUtc);
 
     public static InvoiceDto ToDto(this Invoice i, string currency) =>
         new(i.Id, i.InvoiceNumber, i.CustomerId, i.CustomerName, i.CustomerPhone, i.CreatedByName, i.CreatedAtUtc,

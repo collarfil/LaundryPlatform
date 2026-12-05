@@ -258,6 +258,17 @@ public static class AuthEndpoints
             return Results.Ok(new AuthResponse(token, expires, await SessionBuilder.BuildAsync(db, user, ct)));
         }).RequireAuthorization().RequireRateLimiting(RateLimits.Auth);
 
+        // Lost or stolen phone: ends every session of this account on every phone (including this one).
+        group.MapPost("/logout-all", async (LaundryDbContext db, CurrentUser currentUser, HttpContext http, CancellationToken ct) =>
+        {
+            var user = await db.Users.FirstOrDefaultAsync(u => u.Id == currentUser.UserId, ct);
+            if (user is null) return Results.Unauthorized();
+            user.RevokeAllSessions();
+            AuditLog.Add(db, http, "sessions.revoked", "Signed out of all devices");
+            await db.SaveChangesAsync(ct);
+            return Results.NoContent();
+        }).RequireAuthorization().RequireRateLimiting(RateLimits.Auth);
+
         // ---- Two-step verification (authenticator app) for the platform owner ----
         group.MapGet("/admin/2fa", async (LaundryDbContext db, CurrentUser currentUser, CancellationToken ct) =>
         {

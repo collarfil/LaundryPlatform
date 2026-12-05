@@ -131,6 +131,22 @@ public partial class InvoiceDetailPage : ContentPage
 
         var id = _invoice.Id;
         await RunAsync(async () => Render(await _api.ChangeStatusAsync(id, new ChangeStatusRequest(next, note))));
+
+        // Most customers want to know the moment their clothes are ready.
+        if (next == "ReadyForCollection" && _invoice is { Status: "ReadyForCollection" } ready
+            && await DisplayAlertAsync("Tell the customer?", $"Send {ready.CustomerName} a WhatsApp message that the order is ready?", "Send Message", "Not now"))
+            await CustomerMessages.SendAsync(this, ready.CustomerPhone, CustomerMessages.Build(CustomerMessages.Ready, ready, _session));
+    }
+
+    private async void OnMessageCustomerClicked(object? sender, EventArgs e)
+    {
+        if (_invoice is null) return;
+        var invoice = _invoice;
+        var options = CustomerMessages.OptionsFor(invoice);
+        if (options.Length == 0) return;
+        var chosen = await DisplayActionSheetAsync($"Message {invoice.CustomerName} on WhatsApp", "Cancel", null, options);
+        if (chosen is null || !options.Contains(chosen)) return;
+        await CustomerMessages.SendAsync(this, invoice.CustomerPhone, CustomerMessages.Build(chosen, invoice, _session));
     }
 
     /// <summary>Customer collects: any outstanding balance is paid in full first, leaving 0.00.</summary>

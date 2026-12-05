@@ -150,6 +150,8 @@ public sealed record UpsertPriceRequest(Guid GarmentItemId, Guid ServiceTypeId, 
 
 // ---------- Customers ----------
 public sealed record CustomerDto(Guid Id, string FullName, string PhoneNumber, string? Email, string? Address, string? Notes, DateTimeOffset CreatedAtUtc);
+/// <summary>A customer who still owes money.</summary>
+public sealed record DebtorDto(Guid CustomerId, string FullName, string PhoneNumber, decimal Outstanding, int InvoicesOwing, DateTimeOffset OldestInvoiceAtUtc);
 public sealed record UpsertCustomerRequest(string FullName, string PhoneNumber, string? Email = null, string? Address = null, string? Notes = null);
 
 // ---------- Invoices ----------
@@ -181,10 +183,15 @@ public sealed record StatusChangeDto(string? FromStatus, string ToStatus, string
 }
 
 public sealed record InvoiceSummaryDto(Guid Id, string InvoiceNumber, Guid CustomerId, string CustomerName, string CustomerPhone, DateTimeOffset CreatedAtUtc,
-    decimal GrandTotal, decimal AmountPaid, decimal BalanceDue, string PaymentStatus, string Status, int ItemCount, decimal DiscountAmount = 0m)
+    decimal GrandTotal, decimal AmountPaid, decimal BalanceDue, string PaymentStatus, string Status, int ItemCount, decimal DiscountAmount = 0m,
+    DateTimeOffset? ExpectedReadyAtUtc = null)
 {
+    /// <summary>Promised date has passed but the clothes are not ready yet.</summary>
+    public bool IsOverdue => ExpectedReadyAtUtc is { } due && due < DateTimeOffset.UtcNow
+                             && Status is not ("ReadyForCollection" or "Collected" or "Cancelled");
     public string Title => $"{InvoiceNumber} · {CustomerName}";
-    public string Subtitle => $"{CustomerPhone} · {Fmt.Date(CreatedAtUtc)} · {ItemCount} item(s)";
+    public string Subtitle => $"{CustomerPhone} · {Fmt.Date(CreatedAtUtc)} · {ItemCount} item(s)"
+                              + (IsOverdue ? $" · OVERDUE (due {Fmt.DateOnly(ExpectedReadyAtUtc!.Value)})" : "");
     public string StatusDisplay => Fmt.Status(Status);
     public string MoneyDisplay => BalanceDue > 0 ? $"Owes {Fmt.Money(BalanceDue)}" : $"Paid {Fmt.Money(GrandTotal)}";
     public Color MoneyColor => BalanceDue > 0 ? Color.FromArgb("#D99A32") : Color.FromArgb("#18A999");

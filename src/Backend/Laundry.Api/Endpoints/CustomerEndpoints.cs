@@ -1,6 +1,7 @@
 using Laundry.Api.Contracts;
 using Laundry.Api.Security;
 using Laundry.Domain.Customers;
+using Laundry.Domain.Invoices;
 using Laundry.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,6 +29,32 @@ public static class CustomerEndpoints
 
             var customers = await query.OrderBy(c => c.FullName).Take(50).ToListAsync(ct);
             return Results.Ok(customers.Select(c => c.ToDto()));
+        });
+
+        // Customers who still owe money (uncancelled invoices with a balance), biggest debt first.
+        group.MapGet("/debtors", async (LaundryDbContext db, CancellationToken ct) =>
+        {
+            var rows = await db.Invoices.AsNoTracking()
+                .Where(i => i.BalanceDue > 0 && i.Status != OrderStatus.Cancelled)
+                .GroupBy(i => i.CustomerId)
+                .Select(g => new
+                {
+                    CustomerId = g.Key,
+                    Outstanding = g.Sum(i => i.BalanceDue),
+                    Count = g.Count(),
+                    Oldest = g.Min(i => i.CreatedAtUtc)
+                })
+                .OrderByDescending(r => r.Outstanding)
+                .Take(200)
+                .ToListAsync(ct);
+
+            var ids = rows.Select(r => r.CustomerId).ToList();
+            var customers = await db.Customers.AsNoTracking().Where(c => ids.Contains(c.Id)).ToDictionaryAsync(c => c.Id, ct);
+            return Results.Ok(rows.Where(r => customers.ContainsKey(r.CustomerId)).Select(r =>
+            {
+                var c = customers[r.CustomerId];
+                return new DebtorDto(c.Id, c.FullName, c.PhoneNumber, r.Outstanding, r.Count, r.Oldest);
+            }));
         });
 
         group.MapGet("/{id:guid}", async (Guid id, LaundryDbContext db, CancellationToken ct) =>

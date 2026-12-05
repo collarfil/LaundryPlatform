@@ -43,6 +43,9 @@
         <Tab Title="Orders" Route="Orders">
             <ShellContent Title="Orders &amp; Tracking" ContentTemplate="{DataTemplate pages:OrdersPage}" />
         </Tab>
+        <Tab Title="Customers" Route="Customers">
+            <ShellContent Title="Customers" ContentTemplate="{DataTemplate pages:CustomersPage}" />
+        </Tab>
         <Tab x:Name="ReportsTab" Title="Reports" Route="Reports">
             <ShellContent Title="Dashboard &amp; Reports" ContentTemplate="{DataTemplate pages:ReportsPage}" />
         </Tab>

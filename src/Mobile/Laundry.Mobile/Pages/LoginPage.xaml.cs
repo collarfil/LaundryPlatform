@@ -26,6 +26,9 @@ public partial class LoginPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        // Builds for testers/customers have the real server built in and it cannot be changed: otherwise someone
+        // could point a phone at a fake server and collect passwords. Debug builds can still switch servers.
+        ServerLabel.IsVisible = ApiConfig.CanChangeServer;
         ServerLabel.Text = $"Server: {_config.BaseUrl} (tap to change)";
     }
 
@@ -148,6 +151,7 @@ public partial class LoginPage : ContentPage
 
     private async void OnServerTapped(object? sender, TappedEventArgs e)
     {
+        if (!ApiConfig.CanChangeServer) return;
         var url = await DisplayPromptAsync("API server", "Backend address (e.g. http://192.168.1.10:5285 for a real phone):",
             "Save", "Cancel", initialValue: _config.BaseUrl, keyboard: Keyboard.Url);
         if (url is null) return;

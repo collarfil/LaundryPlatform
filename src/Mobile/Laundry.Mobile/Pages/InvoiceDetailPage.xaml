@@ -62,6 +62,7 @@
             <!-- Sends the saved invoice PDF straight into the customer's WhatsApp chat -->
             <Button Text="Send Invoice on WhatsApp" BackgroundColor="#25D366" TextColor="White" FontAttributes="Bold"
                     CornerRadius="14" HeightRequest="48" Clicked="OnWhatsAppClicked" />
+            <Button Text="Message Customer (ready, reminder…)" Style="{StaticResource GhostButton}" Clicked="OnMessageCustomerClicked" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                 <Button Text="Share PDF (other apps)" Style="{StaticResource GhostButton}" Clicked="OnSharePdfClicked" />
                 <Button Grid.Column="1" Text="Receipt Text / Print" Style="{StaticResource GhostButton}" Clicked="OnShareReceiptClicked" />

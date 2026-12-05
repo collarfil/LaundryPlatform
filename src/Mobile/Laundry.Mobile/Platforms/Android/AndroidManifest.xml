@@ -7,5 +7,10 @@
 	<queries>
 		<package android:name="com.whatsapp" />
 		<package android:name="com.whatsapp.w4b" />
+		<!-- "Call customer" opens the phone dialer. -->
+		<intent>
+			<action android:name="android.intent.action.DIAL" />
+			<data android:scheme="tel" />
+		</intent>
 	</queries>
 </manifest>

@@ -25,7 +25,9 @@
                 <Button Text="Security Log" Style="{StaticResource GhostButton}" Clicked="OnSecurityLogClicked" />
             </VerticalStackLayout>
 
+            <Button x:Name="AppLockButton" Text="App Lock (PIN)" Style="{StaticResource GhostButton}" Clicked="OnAppLockClicked" />
             <Button Text="Change My Password" Style="{StaticResource GhostButton}" Clicked="OnChangePasswordClicked" />
+            <Button Text="Sign Out of All Devices (lost phone)" Style="{StaticResource GhostButton}" Clicked="OnSignOutEverywhereClicked" />
             <Button Text="Sign Out" Style="{StaticResource DangerButton}" Clicked="OnSignOutClicked" />
         </VerticalStackLayout>
     </ScrollView>

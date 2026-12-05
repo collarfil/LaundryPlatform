@@ -25,6 +25,7 @@ public sealed class LaundryApiClient(HttpClient http, ApiConfig config)
     public Task<AuthResponse> LoginAsync(LoginRequest r) => SendAsync<AuthResponse>(HttpMethod.Post, "auth/login", r);
     public Task<AuthResponse> ChangePasswordAsync(ChangePasswordRequest r) => SendAsync<AuthResponse>(HttpMethod.Post, "auth/change-password", r);
     public Task<SessionDto> GetSessionAsync() => SendAsync<SessionDto>(HttpMethod.Get, "auth/me");
+    public Task LogoutAllDevicesAsync() => SendAsync<JsonElement>(HttpMethod.Post, "auth/logout-all");
 
     // ---------- Subscription ----------
     public Task<List<PlanDto>> GetPlansAsync() => SendAsync<List<PlanDto>>(HttpMethod.Get, "subscriptions/plans");
@@ -64,6 +65,9 @@ public sealed class LaundryApiClient(HttpClient http, ApiConfig config)
     public Task<List<CustomerDto>> SearchCustomersAsync(string? q) =>
         SendAsync<List<CustomerDto>>(HttpMethod.Get, string.IsNullOrWhiteSpace(q) ? "customers" : $"customers?q={Uri.EscapeDataString(q.Trim())}");
     public Task<CustomerDto> CreateCustomerAsync(UpsertCustomerRequest r) => SendAsync<CustomerDto>(HttpMethod.Post, "customers", r);
+    public Task<CustomerDto> GetCustomerAsync(Guid id) => SendAsync<CustomerDto>(HttpMethod.Get, $"customers/{id}");
+    public Task<CustomerDto> UpdateCustomerAsync(Guid id, UpsertCustomerRequest r) => SendAsync<CustomerDto>(HttpMethod.Put, $"customers/{id}", r);
+    public Task<List<DebtorDto>> GetDebtorsAsync() => SendAsync<List<DebtorDto>>(HttpMethod.Get, "customers/debtors");
     public Task<List<InvoiceSummaryDto>> GetCustomerInvoicesAsync(Guid customerId) => SendAsync<List<InvoiceSummaryDto>>(HttpMethod.Get, $"customers/{customerId}/invoices");
 
     // ---------- Invoices ----------
@@ -135,24 +139,47 @@ public sealed class LaundryApiClient(HttpClient http, ApiConfig config)
     // ---------- Plumbing ----------
     private Uri Url(string path) => new($"{config.BaseUrl}/api/v1/{path}");
 
+    private static readonly TimeSpan[] RetryDelays = [TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(5)];
+
+    private static bool IsTransient(HttpStatusCode code) =>
+        code is HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout;
+
     private async Task<T> SendAsync<T>(HttpMethod method, string path, object? body = null, HttpStatusCode? allowError = null)
     {
-        using var request = new HttpRequestMessage(method, Url(path));
-        if (body is not null)
-            request.Content = JsonContent.Create(body, body.GetType(), options: Json);
-
+        // Reads are retried when the network blips or the server is waking up (502/503/504).
+        // Writes (payments, invoices) are never retried automatically, so nothing is recorded twice.
+        var canRetry = method == HttpMethod.Get;
         HttpResponseMessage response;
-        try
+        for (var attempt = 0; ; attempt++)
         {
-            response = await http.SendAsync(request);
-        }
-        catch (HttpRequestException ex)
-        {
-            throw new ApiException(0, $"Cannot reach the server at {config.BaseUrl}. Is the API running? ({ex.Message})");
-        }
-        catch (TaskCanceledException)
-        {
-            throw new ApiException(HttpStatusCode.RequestTimeout, "The server took too long to respond. If it was asleep it should be awake now. Please try again.");
+            using var request = new HttpRequestMessage(method, Url(path));
+            if (body is not null)
+                request.Content = JsonContent.Create(body, body.GetType(), options: Json);
+            try
+            {
+                response = await http.SendAsync(request);
+                if (canRetry && attempt < RetryDelays.Length && IsTransient(response.StatusCode))
+                {
+                    response.Dispose();
+                    await Task.Delay(RetryDelays[attempt]);
+                    continue;
+                }
+                break;
+            }
+            catch (HttpRequestException) when (canRetry && attempt < RetryDelays.Length)
+            {
+                await Task.Delay(RetryDelays[attempt]);
+            }
+            catch (HttpRequestException)
+            {
+                throw new ApiException(0, Connectivity.Current.NetworkAccess != NetworkAccess.Internet
+                    ? "No internet connection. Check your data or Wi-Fi and try again."
+                    : "Cannot reach the Clean Wash server right now. Please try again in a moment.");
+            }
+            catch (TaskCanceledException)
+            {
+                throw new ApiException(HttpStatusCode.RequestTimeout, "The server took too long to respond. If it was asleep it should be awake now. Please try again.");
+            }
         }
 
         using (response)

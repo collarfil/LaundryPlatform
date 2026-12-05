@@ -34,6 +34,7 @@ public sealed class StartupPage : ContentPage
         if (_started) return;
         _started = true;
 
+        SessionService.DeleteCachedDocuments(TimeSpan.FromDays(1));
         await _session.RestoreAsync();
         if (!_session.IsSignedIn)
         {
@@ -57,5 +58,6 @@ public sealed class StartupPage : ContentPage
         }
 
         await _navigator.GoHomeAsync();
+        await AppLockService.LockIfEnabledAsync(_session);
     }
 }

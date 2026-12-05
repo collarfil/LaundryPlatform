@@ -29,20 +29,31 @@ public sealed class SessionService
         Session = auth.Session;
         await SetSecureAsync(TokenKey, auth.Token);
         Preferences.Default.Set(ExpiryKey, auth.ExpiresAtUtc.ToUnixTimeSeconds());
-        Preferences.Default.Set(SessionKey, JsonSerializer.Serialize(auth.Session, Json));
+        // Names, emails and phone numbers stay in the encrypted keystore, not in plain app storage.
+        await SetSecureAsync(SessionKey, JsonSerializer.Serialize(auth.Session, Json));
     }
 
     public void UpdateSession(SessionDto session)
     {
         Session = session;
-        Preferences.Default.Set(SessionKey, JsonSerializer.Serialize(session, Json));
+        _ = SetSecureAsync(SessionKey, JsonSerializer.Serialize(session, Json));
     }
 
     public async Task RestoreAsync()
     {
         Token = await GetSecureAsync(TokenKey);
         ExpiresAtUtc = DateTimeOffset.FromUnixTimeSeconds(Preferences.Default.Get(ExpiryKey, 0L));
-        var raw = Preferences.Default.Get(SessionKey, string.Empty);
+        var raw = await GetSecureAsync(SessionKey) ?? string.Empty;
+        if (string.IsNullOrEmpty(raw))
+        {
+            // One-time move from older app versions that kept the session in plain storage.
+            raw = Preferences.Default.Get(SessionKey, string.Empty);
+            if (!string.IsNullOrEmpty(raw))
+            {
+                await SetSecureAsync(SessionKey, raw);
+                Preferences.Default.Remove(SessionKey);
+            }
+        }
         try
         {
             Session = string.IsNullOrEmpty(raw) ? null : JsonSerializer.Deserialize<SessionDto>(raw, Json);
@@ -58,10 +69,36 @@ public sealed class SessionService
         Token = null;
         Session = null;
         ExpiresAtUtc = default;
-        try { SecureStorage.Default.Remove(TokenKey); } catch { /* not available */ }
+        try
+        {
+            SecureStorage.Default.Remove(TokenKey);
+            SecureStorage.Default.Remove(SessionKey);
+        }
+        catch { /* not available */ }
         Preferences.Default.Remove(TokenKey);
         Preferences.Default.Remove(ExpiryKey);
         Preferences.Default.Remove(SessionKey);
+        AppLockService.ClearForSignOut();
+        DeleteCachedDocuments(TimeSpan.Zero);
+    }
+
+    /// <summary>
+    /// Invoices, reports and CSV exports are written to the app cache before sharing. They contain customer
+    /// names, phones and amounts, so they are deleted on sign-out and when older than a day.
+    /// </summary>
+    public static void DeleteCachedDocuments(TimeSpan olderThan)
+    {
+        try
+        {
+            var cutoff = DateTime.UtcNow - olderThan;
+            foreach (var file in Directory.EnumerateFiles(FileSystem.CacheDirectory))
+            {
+                var ext = Path.GetExtension(file).ToLowerInvariant();
+                if (ext is ".pdf" or ".csv" or ".txt" && File.GetLastWriteTimeUtc(file) <= cutoff)
+                    File.Delete(file);
+            }
+        }
+        catch { /* best effort */ }
     }
 
     // SecureStorage can fail on some emulators without a lock screen; fall back to Preferences there.

@@ -17,6 +17,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(AccountingPage), typeof(AccountingPage));
         Routing.RegisterRoute(nameof(ReportViewerPage), typeof(ReportViewerPage));
         Routing.RegisterRoute(nameof(AuditLogPage), typeof(AuditLogPage));
+        Routing.RegisterRoute(nameof(CustomerDetailPage), typeof(CustomerDetailPage));
     }
 
     /// <summary>Reports and expenses are for the business admin only (the server enforces this too).</summary>

@@ -45,6 +45,8 @@ public static class MauiProgram
         builder.Services.AddTransient<ReportsPage>();
         builder.Services.AddTransient<ReportViewerPage>();
         builder.Services.AddTransient<AuditLogPage>();
+        builder.Services.AddTransient<CustomersPage>();
+        builder.Services.AddTransient<CustomerDetailPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

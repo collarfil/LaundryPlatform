@@ -137,6 +137,12 @@ Welcome screen → **Get Started: Login / Register**. The app opens the right ar
    - Filter by Today, This Week, This Month, This Year or any from/to dates.
    - **Income & Expenditure Statement (PDF)** lists every entry with S/N and shows the profit or loss. Laundry payments from invoices are added automatically.
    - **Annual Profit & Loss (PDF)**: choose *This Year*.
+6. **Customers:** the **Customers** tab.
+   - Search by name or phone, and add or edit customers.
+   - Each customer's profile shows their orders, total spent, amount owed and last visit, with **Call** and **WhatsApp** buttons.
+   - **Owing Money** lists every customer with an unpaid balance, biggest first. Tap one to send a WhatsApp payment reminder.
+7. **Messaging customers:** on any invoice, **Message Customer** offers ready-made WhatsApp messages ("order received", "ready for collection", "payment reminder", "thank you"). When an order is moved to *Ready for Collection*, the app offers to tell the customer straight away. Messages open in WhatsApp for the cashier to check and send, at no cost.
+8. **Overdue orders:** orders past their promised ready date show **OVERDUE** in the Orders list.
 
 ## Security checklist (do these once)
 
@@ -148,15 +154,20 @@ Welcome screen → **Get Started: Login / Register**. The app opens the right ar
    - The Paystack and Flutterwave test keys used during development were stored in a plain file on this computer.
    - Generate new keys in both dashboards before going live, and only ever put live keys in Render's environment settings.
 4. **Back up the signing key folder** `~/projects/LaundryPlatform-signing/`.
-5. **Review the security logs** now and then.
+5. **Make the GitHub repository private** (github.com → the repository → Settings → General → Danger Zone → Change visibility). It is currently public. It contains no passwords or keys, but there is no reason to publish the code.
+6. **Review the security logs** now and then.
    - Platform Admin → Settings → **Security log** shows admin sign-ins and failed attempts, price changes, free access and suspensions.
    - Each business admin has their own log under **More → Security Log**: staff changes, price changes, discounts and cancellations.
 
 **What protects the system:**
 - **Sign-in:** one login page for every role. 5 wrong passwords lock an account (15 min; 30 min for the admin). Each address is limited to 10 sign-in attempts per minute. Passwords need 8+ characters with letters and numbers, and common passwords are refused.
-- **Sessions:** changing a password, role or active status instantly signs that person out of every phone.
+- **Sessions:** changing a password, role or active status instantly signs that person out of every phone. **More → Sign Out of All Devices** (or Settings for the super admin) does the same at any time, e.g. after a phone is lost or stolen.
 - **Business data:** every business only ever sees its own data. Prices and payments are decided by the server, and subscriptions only activate after Paystack or Flutterwave confirms the payment.
-- **The app:** the sign-in token is kept in the phone's encrypted storage and is never included in phone backups. Release builds use HTTPS only.
+- **The app:**
+  - The sign-in token and account details are kept in the phone's encrypted storage and are never included in phone backups.
+  - Release builds use HTTPS only, and their server address is built in and cannot be changed, so nobody can point a phone at a fake server.
+  - Invoice and report files saved for sharing are deleted on sign-out and after a day.
+  - **App Lock (PIN):** each person can turn it on under **More → App Lock**. The app then asks for the PIN every time it opens and after it has been in the background (immediately, or after 1, 5 or 15 minutes). 5 wrong PINs sign the person out. Recommended for shared counter phones.
 - **Rate limits for testing:** they can be raised with the `RateLimits__AuthPerMinute`, `RateLimits__QuotePerMinute` and `RateLimits__GeneralPerMinute` environment settings, for load tests only.
 
 **Locked out of the owner account** (forgot your password and lost your authenticator phone)?
